@@ -1,0 +1,38 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'bitcoin-ai-prediction'
+
+scrape_configs:
+  - job_name: 'spring-boot-backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend:8080']
+        labels:
+          application: 'bitcoin-prediction-api'
+          environment: 'production'
+
+  - job_name: 'python-api'
+    static_configs:
+      - targets: ['python-api:5000']
+        labels:
+          application: 'ml-prediction-api'
+          environment: 'production'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+        labels:
+          database: 'bitcoin_db'
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+        labels:
+          cache: 'redis'
+
